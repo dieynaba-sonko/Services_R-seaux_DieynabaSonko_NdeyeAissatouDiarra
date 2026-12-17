@@ -1,0 +1,15 @@
+include "/etc/bind/tsig.key";
+
+zone "diarra.lab" {
+    type master;
+    file "/etc/bind/zones/db.diarra.lab";
+    allow-transfer { key ma-cle-tsig; };
+    notify yes;
+};
+
+zone "50.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/zones/db.50.168.192";
+    allow-transfer { key ma-cle-tsig; };
+    notify yes;
+};
